@@ -27,7 +27,7 @@ stages:
            - task: Docker@2
              inputs:
                containerRegistry: 'vishnu-docker -sp'
-               repository: 'vishnu-docker -sp'
+               repository: 'vishnuimage'
                command: 'buildAndPush'
-               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
-               buildContext: '$(Build.SourcesDirectory)'
+               Dockerfile: '**/Dockerfile'
+
