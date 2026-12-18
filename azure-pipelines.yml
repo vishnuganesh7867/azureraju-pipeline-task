@@ -1,0 +1,33 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dockerRegistryServiceConnection: '9ae9b176-6bf4-49f5-93a8-d1acfdd6f0d8'
+  containerRegistry: 'vishnu-docker -sp'
+  repository: 'vishnuimage'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.sourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+  -  stage: buildstage
+     displayName: dockerbuildstage
+     jobs:
+      - job: buildjob
+        displayName: dockerbildjob
+        steps:
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'vishnu-docker -sp'
+               repository: 'vishnu-docker -sp'
+               command: 'buildAndPush'
+               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+               buildContext: '$(Build.SourcesDirectory)'
